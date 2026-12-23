@@ -1,0 +1,601 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #595959;
+  color: #2f2f2f;
+  overflow: hidden;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: #595959;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Верхняя панель */
+
+.top-bar {
+  position: relative;
+  z-index: 30;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 18px 28px 0;
+}
+
+.menu-button {
+  position: fixed;
+  top: 22px;
+  left: 20px;
+  z-index: 40;
+  width: 42px;
+  height: 36px;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.9;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.menu-button:hover {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.menu-button span {
+  display: block;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #e6e6e6;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.menu-button--active span:nth-child(1) {
+  transform: translateY(8.5px) rotate(45deg);
+}
+
+.menu-button--active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-button--active span:nth-child(3) {
+  transform: translateY(-8.5px) rotate(-45deg);
+}
+
+/* Шапка собеседника */
+
+.vis-header {
+  width: min(980px, 86vw);
+  display: flex;
+  flex-direction: column;
+}
+
+.vis-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 6px 12px;
+}
+
+.vis-avatar {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.vis-avatar__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.16);
+}
+
+.vis-header__meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
+}
+
+.vis-header__name {
+  color: #0e0e0e;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.vis-header__status {
+  color: #363636;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.vis-header__line {
+  width: 100%;
+  height: 1px;
+  background: rgba(20, 20, 20, 0.35);
+}
+
+/* Призрачная капсула на 1 экране */
+
+.header-pill {
+  position: relative;
+  min-width: min(460px, 76vw);
+  max-width: min(600px, 84vw);
+  min-height: 54px;
+  padding: 8px 30px;
+  border-radius: 28px;
+  background: #d6d6d6;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+}
+
+.header-pill--ghost {
+  color: transparent;
+  filter: blur(1.2px);
+  opacity: 0.92;
+}
+
+/* Блюр и выпадающее меню */
+
+.blur-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: rgba(34, 34, 34, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.16s ease;
+}
+
+.menu-dropdown {
+  position: fixed;
+  top: 68px;
+  left: 20px;
+  min-width: 210px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #2f2f2f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-item {
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #f0f0f0;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Модальное окно с правилами */
+
+.rules-modal {
+  width: min(520px, 94vw);
+  padding: 26px 28px;
+  border-radius: 22px;
+  background: #dedede;
+  color: #262626;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.rules-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rules-modal__title {
+  margin: 0;
+  color: #c8126e;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.rules-modal__close {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  color: #262626;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.rules-modal__close:hover {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.rules-modal__list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #363636;
+}
+
+.rules-modal__cta {
+  align-self: flex-end;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #c8126e;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.rules-modal__cta:hover {
+  background: #ad0e5f;
+}
+
+/* Экран 1: карточка «Обзови своего визави» */
+
+.naming-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(58, 58, 58, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+.naming-card {
+  width: min(440px, 92vw);
+  min-height: 270px;
+  padding: 32px 40px;
+  border-radius: 24px;
+  background: #dedede;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+}
+
+.naming-title {
+  color: #c8126e;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.naming-input-wrap {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.naming-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1.5px solid #c8126e;
+  border-radius: 0;
+  background: transparent;
+  color: #262626;
+  font-size: 18px;
+  text-align: center;
+  padding: 8px 6px;
+  outline: none;
+}
+
+.naming-input:focus {
+  border-bottom-width: 2px;
+}
+
+.naming-submit {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #c8126e;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.naming-submit:hover:not(:disabled) {
+  background: #ad0e5f;
+  transform: translateY(-1px);
+}
+
+.naming-submit:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Лента диалога */
+
+.chat-stream {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px clamp(18px, 5vw, 68px) 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.user-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 12px;
+  align-self: flex-end;
+  max-width: min(84%, 720px);
+}
+
+.user-bubble {
+  background: #d6d6d6;
+  color: #2c2c2c;
+  font-size: clamp(14.5px, 1.15vw, 16px);
+  line-height: 1.5;
+  padding: 13px 20px;
+  border-radius: 22px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.user-avatar {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: -10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.user-avatar__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.support-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.support-pill {
+  max-width: min(720px, 90%);
+  padding: 14px 26px;
+  border-radius: 22px;
+  background: #65c908;
+  color: #ffffff;
+  font-size: clamp(14.5px, 1.2vw, 17px);
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* Нижнее поле ввода */
+
+.composer-wrap {
+  position: relative;
+  z-index: 20;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  padding: 10px 24px 24px;
+}
+
+.composer-box {
+  width: min(660px, 84vw);
+  min-height: 54px;
+  max-height: 250px;
+  padding: 8px 22px;
+  border-radius: 27px;
+  background: #d6d6d6;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.composer-box--ghost {
+  filter: blur(1.2px);
+  opacity: 0.92;
+}
+
+.composer-input {
+  width: 100%;
+  min-height: 36px;
+  max-height: 210px;
+  border: 0;
+  background: transparent;
+  color: #363636;
+  font-family: inherit;
+  font-size: clamp(14.5px, 1.15vw, 16px);
+  line-height: 1.45;
+  resize: none;
+  outline: none;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+
+.composer-input::placeholder {
+  color: #6b6b6b;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Адаптив */
+
+@media (max-width: 640px) {
+  .top-bar {
+    padding: 14px 14px 0;
+  }
+
+  .menu-button {
+    top: 17px;
+    left: 12px;
+    width: 36px;
+    height: 30px;
+    gap: 5px;
+  }
+
+  .menu-dropdown {
+    top: 56px;
+    left: 12px;
+  }
+
+  .vis-header {
+    width: calc(100% - 48px);
+    margin-left: 38px;
+  }
+
+  .vis-header__inner {
+    gap: 12px;
+    padding: 2px 2px 10px;
+  }
+
+  .vis-avatar {
+    width: 42px;
+    height: 42px;
+  }
+
+  .vis-header__name {
+    font-size: 17px;
+  }
+
+  .vis-header__status {
+    font-size: 12px;
+  }
+
+  .header-pill {
+    min-width: 0;
+    width: calc(100% - 88px);
+    min-height: 46px;
+    padding: 6px 16px;
+  }
+
+  .naming-card {
+    padding: 26px 22px;
+    min-height: 248px;
+  }
+
+  .rules-modal {
+    padding: 20px;
+  }
+
+  .user-avatar {
+    width: 42px;
+    height: 42px;
+    margin-bottom: -6px;
+  }
+
+  .user-bubble {
+    padding: 11px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+  }
+
+  .support-pill {
+    padding: 12px 18px;
+    border-radius: 18px;
+    font-size: 14px;
+  }
+
+  .composer-box {
+    width: 100%;
+    padding: 6px 16px;
+  }
+}
